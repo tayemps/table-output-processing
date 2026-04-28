@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Output & Processing</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        td, th {
+            border: 1px solid black;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Table 1</h2>
+<table id="table1">
+    <tr>
+        <th>Index #</th>
+        <th>Value</th>
+    </tr>
+</table>
+
+<h2>Table 2</h2>
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>Alpha</td>
+        <td id="alpha"></td>
+    </tr>
+    <tr>
+        <td>Beta</td>
+        <td id="beta"></td>
+    </tr>
+    <tr>
+        <td>Charlie</td>
+        <td id="charlie"></td>
+    </tr>
+</table>
+
+<script>
+fetch('Table_Input.csv')
+.then(response => response.text())
+.then(data => {
+
+    let rows = data.trim().split("\n");
+    let table = document.getElementById("table1");
+
+    let values = {};
+
+    rows.forEach((row, index) => {
+    if(index === 0) return; // skip header row
+        let cols = row.split(",");
+        let key = cols[0].trim();
+        let value = parseInt(cols[1]);
+
+        values[key] = value;
+
+        let tr = document.createElement("tr");
+        tr.innerHTML = `<td>${key}</td><td>${value}</td>`;
+        table.appendChild(tr);
+    });
+
+    // Calculations (REAL processing)
+    let alpha = values["A5"] + values["A20"];
+    let beta = values["A15"] / values["A7"];
+    let charlie = values["A13"] * values["A12"];
+
+    // Output results
+    document.getElementById("alpha").innerText = alpha;
+    document.getElementById("beta").innerText = beta;
+    document.getElementById("charlie").innerText = charlie;
+
+});
+</script>
+
+</body>
+</html>
